@@ -20,9 +20,8 @@ pipeline {
                 // Clone the repository from GitHub
                 checkout scm
                 // Alternative explicit checkout:
-                // git branch: 'main', 
-                //     url: 'https://github.com/your-username/your-flask-repo.git',
-                //     credentialsId: 'github-credentials'
+                git branch: 'main', 
+                    url: 'https://github.com/Hefty-I/SSD_Lab_Final_Q2.git',
             }
         }
         
@@ -55,13 +54,7 @@ pipeline {
             steps {
                 echo 'Running unit tests with pytest...'
                 script {
-                    if (isUnix()) {
-                        // For Linux/Mac
-                        sh '''
-                            . ${VENV_PATH}/bin/activate
-                            pytest tests/ --verbose --junit-xml=test-results.xml
-                        '''
-                    } else {
+                    
                         // For Windows
                         bat '''
                             call %VENV_PATH%\\Scripts\\activate.bat
